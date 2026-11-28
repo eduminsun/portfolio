@@ -6,7 +6,7 @@ const PORTFOLIO_WORKS = [
   {type:"review",title:"How AI supports students’ use of resources during conceptual change in science learning: A resources-based analysis",year:"Under review · International Journal of Science Education",authors:["J. Jeong","M. Cho","P. S. Oh"]},
   {type:"review",title:"Exploring the functions and patterns of generative AI-supported preparatory activities for collaborative problem solving",year:"Under review · Journal of Educational Technology",authors:["J. Lee","J. J. Pyo","M. Cho","Y. Shin"]},
   {type:"review",title:"When agentic AI holds back: Divergent learner engagement and experiences under bounded artificial agency",year:"Under review · British Journal of Educational Technology",authors:["J. Koh","M. Cho","J. Jeong","Y. Kim (Agentic AI)","C. Kim","S. Keum"]},
-  {type:"accepted",format:"oral",sortDate:"2026-12",title:"Understanding the Roles of Critical Thinking and Learner-AI Interaction in EFL Reading Comprehension",year:"2026 · December · Scheduled",authors:["M. Cho","Y. Kim (EFL)","S. Ahn","S. Eun","Y. H. Cho"],citationAuthors:"Cho, M., Kim, Y., Ahn, S., Eun, S., & Cho, Y. H.",citationDate:"2026, December",event:"Paper submitted to the 34th International Conference on Computers in Education (ICCE 2026)",location:"Christchurch, New Zealand",status:"Scheduled"},
+  {type:"conference",format:"oral",sortDate:"2026-12",title:"Understanding the Roles of Critical Thinking and Learner-AI Interaction in EFL Reading Comprehension",year:"2026 · December · Scheduled",authors:["M. Cho","Y. Kim (EFL)","S. Ahn","S. Eun","Y. H. Cho"],citationAuthors:"Cho, M., Kim, Y., Ahn, S., Eun, S., & Cho, Y. H.",citationDate:"2026, December",event:"Paper submitted to the 34th International Conference on Computers in Education (ICCE 2026)",location:"Christchurch, New Zealand",status:"Scheduled"},
   {type:"conference",format:"oral",sortDate:"2026-07",title:"AI Support for Students’ Use of Resources in Conceptual Change",year:"2026 · July",authors:["J. Jeong","M. Cho","P. S. Oh","K. W. Seo"],citationAuthors:"Jeong, J., Cho, M., Oh, P. S., & Seo, K. W.",citationDate:"2026, July",event:"The 90th Summer Conference of the Korean Association for Science Education",location:"Chuncheon, South Korea",award:"Best Paper Award",photos:["assets/images/2026science.png","assets/images/2026scienceaward.jpg"]},
   {type:"conference",format:"oral",sortDate:"2026-06",title:"Peer and Tutor in One: A Productive Failure-Based Architecture for Multi-role Conversational Agents in Physics Learning",year:"2026 · June",authors:["J. Koh","M. Cho","S. Keum"],citationAuthors:"Koh, J. (presenter 1), Cho, M. (presenter 2), & Keum, S.",citationDate:"2026, June",event:"International Conference of the Artificial Intelligence in Education (AIED 2026)",location:"Seoul, South Korea",photos:["assets/images/2026aied.jpg"]},
   {type:"conference",format:"oral",sortDate:"2026-06",title:"Exploring Digital Education Disparities in South Korean Schools",year:"2026 · June",authors:["A. Cho","J. C. Lee","J. Park","M. Cho","H. J. Park","Y. H. Cho"],citationAuthors:"Cho, A., Lee, J. C., Park, J., Cho, M., Park, H. J., & Cho, Y. H.",citationDate:"2026, June",event:"The 2nd International Conference on Learning Sciences and Educational Innovation",location:"Seoul, South Korea",photos:["assets/images/2026keris.jpg"]},
@@ -59,6 +59,8 @@ function renderPresentationList() {
     const heading=document.createElement("h3");heading.className="presentation-group-title";heading.textContent=label;group.append(heading);
     for (const work of works) {
       const item=document.createElement("details");item.className="presentation-entry";
+      const workIndex=PORTFOLIO_WORKS.indexOf(work);
+      item.id=`presentation-${workIndex}`;item.dataset.workIndex=String(workIndex);
       const summary=document.createElement("summary");
       const year=document.createElement("span");year.className="presentation-date";year.textContent=work.year;
       const title=document.createElement("span");title.className="presentation-title";title.textContent=work.title;
@@ -149,6 +151,7 @@ function render() {
   graph=buildGraph(visibleWorks());
   edgeLayer.replaceChildren();nodeLayer.replaceChildren();directory.replaceChildren();pinned=null;
   const {nodes,edges,nodeById,worksByPerson,collaborators,works}=graph;
+  updatePresentationHighlights([]);
   document.querySelector("#network-description").textContent=`A co-authorship graph with Minsun Cho and ${collaborators.length} collaborators across ${works.length} portfolio-listed works. Select a collaborator for shared works.`;
   for(const edge of edges){
     const a=nodeById.get(edge.a),b=nodeById.get(edge.b);
@@ -179,6 +182,7 @@ function render() {
 
 function focusPerson(person,pin){
   if(pin)pinned=person;
+  updatePresentationHighlights([]);
   const neighbours=new Set([person]);
   graph.edges.forEach(edge=>{if(edge.a===person)neighbours.add(edge.b);if(edge.b===person)neighbours.add(edge.a);});
   nodeLayer.querySelectorAll(".net-node").forEach(node=>node.classList.toggle("is-muted",!neighbours.has(node.dataset.id)));
@@ -188,14 +192,37 @@ function focusPerson(person,pin){
   });
   if(person===selfName){detailName.textContent="Minsun Cho";detailSummary.textContent=`${graph.collaborators.length} collaborators across ${graph.works.length} portfolio-listed works.`;detailCount.textContent="Select a collaborator to view shared work.";detailWorks.replaceChildren();return;}
   const shared=(graph.worksByPerson.get(person)||[]).filter(work=>work.authors.includes(selfName));
+  updatePresentationHighlights(shared);
   detailName.textContent=person;detailSummary.textContent=`Co-author listed with Minsun Cho in ${shared.length} ${shared.length===1?"portfolio-listed item":"portfolio-listed items"}.`;
   detailCount.textContent=`${shared.length} shared ${shared.length===1?"item":"items"}`;
   detailWorks.replaceChildren();
-  shared.forEach(work=>{const li=document.createElement("li");li.textContent=`${work.year}: ${work.title}`;detailWorks.append(li);});
-  status.textContent=pin?"Selected. Click the node again to clear.":"";
+  shared.forEach(work=>{
+    const li=document.createElement("li");
+    if(work.format){
+      const link=document.createElement("a"),targetId=`presentation-${PORTFOLIO_WORKS.indexOf(work)}`;
+      link.href=`#${targetId}`;link.textContent=`${work.year}: ${work.title}`;
+      link.addEventListener("click",event=>{const target=document.getElementById(targetId);if(!target)return;event.preventDefault();target.open=true;history.replaceState(null,"",`#${targetId}`);target.scrollIntoView({behavior:"smooth",block:"center"});});
+      li.append(link);
+    }
+    else li.textContent=`${work.year}: ${work.title}`;
+    detailWorks.append(li);
+  });
+  status.replaceChildren();
+  if(pin)status.append(document.createTextNode("Selected. Click the node again to clear."));
+  const presentationCount=shared.filter(work=>work.format).length;
+  if(presentationCount){
+    if(pin)status.append(document.createElement("br"));
+    const link=document.createElement("a");link.className="network-status-link";link.href="#presentation-archive";link.textContent=`View ${presentationCount} conference ${presentationCount===1?"presentation":"presentations"} below ↓`;status.append(link);
+  }
+}
+
+function updatePresentationHighlights(works){
+  const indices=new Set(works.filter(work=>work.format).map(work=>String(PORTFOLIO_WORKS.indexOf(work))));
+  presentationList.querySelectorAll(".presentation-entry").forEach(item=>item.classList.toggle("is-related",indices.has(item.dataset.workIndex)));
 }
 
 function clearFocus(){
+  updatePresentationHighlights([]);
   nodeLayer.querySelectorAll(".net-node").forEach(node=>node.classList.remove("is-muted"));
   edgeLayer.querySelectorAll(".edge").forEach(edge=>edge.classList.remove("is-muted","is-active"));
   detailName.textContent="Minsun Cho";detailSummary.textContent=`${graph.collaborators.length} collaborators across ${graph.works.length} portfolio-listed works. Select a node to see shared work.`;detailCount.textContent="";detailWorks.replaceChildren();status.textContent="";
