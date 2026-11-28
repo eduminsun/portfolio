@@ -1,13 +1,13 @@
 # Minsun Cho — PhD Application Portfolio
 
-A complete static website for GitHub Pages. It contains nine primary pages plus a co-authorship network page, shared responsive styling, lightweight custom SVG illustrations, and the supplied CV PDF. It uses no build tools, package installation, or external image services.
+A complete static website for GitHub Pages. It contains eight primary pages plus a co-authorship network page, shared responsive styling, lightweight custom SVG illustrations, and the supplied CV PDF. It uses no build tools, package installation, or external image services.
 
 The page structure draws on the two reference portfolios: a concise research goal and profile, plus clear routes to current projects, publications, education, awards, and fellowships. The visual theme and all portfolio copy are tailored to Minsun's CV.
 
 ## Files
 
 - `index.html` — About Me (home page)
-- `research-projects.html`, `publications.html`, `collaborations.html`, `teaching.html`, `volunteer.html`, `awards.html`, `cv.html`, `me-time.html`, `contact.html` — separate pages
+- `research-projects.html`, `publications.html`, `collaborations.html`, `teaching.html`, `volunteer.html`, `awards.html`, `cv.html`, `me-time.html` — separate pages
 - `styles.css`, `script.js`, `collaborations.js` — shared styling and interactive co-authorship graph
 - `assets/Minsun_Cho_CV.pdf` — embedded and downloadable CV
 - `assets/images/` — original blue-white vector illustrations for each section

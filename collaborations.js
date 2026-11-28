@@ -1,8 +1,11 @@
-const CV_WORKS = [
+const PORTFOLIO_WORKS = [
   {type:"publication",title:"Development of an AI-Based Educational Service for Generating Convergence Inquiries Utilizing Big History: OASIS",year:"2024 · Journal",authors:["M. Cho","E. B. Kim","T. Kim","E. S. Kim","J. W. Song"]},
   {type:"publication",title:"An exploration of activity system contradictions following the legal status change of AI digital textbooks in elementary classrooms",year:"2026 · Journal",authors:["M. Cho","Y. Jo","S. Park","S. Choe","Y. H. Cho"]},
   {type:"publication",title:"Peer and Tutor in One: A Productive Failure-Based Architecture for Multi-role Conversational Agents in Physics Learning",year:"2026 · AIED proceedings",authors:["J. Koh","M. Cho","S. Keum"]},
-  {type:"review",title:"The influence of self-efficacy on interaction patterns and perceptions in generative AI-assisted English reading",year:"Under review",authors:["M. Cho","Y. Kim","S. Ahn","S. Eun","Y. H. Cho"]},
+  {type:"review",title:"The influence of self-efficacy on interaction patterns and perceptions in generative AI-assisted English reading",year:"Under review · Journal of Korean Association for Educational Information and Media",authors:["M. Cho","Y. Kim","S. Ahn","S. Eun","Y. H. Cho"]},
+  {type:"review",title:"How AI supports students’ use of resources during conceptual change in science learning: A resources-based analysis",year:"Under review · International Journal of Science Education",authors:["J. Jeong","M. Cho","P. S. Oh"]},
+  {type:"review",title:"When agentic AI holds back: Divergent learner engagement and experiences under bounded artificial agency",year:"Under review · British Journal of Educational Technology",authors:["J. Koh","M. Cho","J. Jeong","Y. Kim","C. Kim","S. Keum"]},
+  {type:"accepted",title:"Understanding the Roles of Critical Thinking and Learner–AI Interaction in EFL Reading Comprehension",year:"2026 · ICCE · Accepted",authors:["M. Cho","Y. Kim","S. Ahn","S. Eun","Y. H. Cho"]},
   {type:"conference",title:"AI Support for Students’ Use of Resources in Conceptual Change",year:"2026 · Oral presentation",authors:["J. Jeong","M. Cho","P. S. Oh","K. W. Seo"]},
   {type:"conference",title:"Peer and Tutor in One: A Productive Failure-Based Architecture for Multi-role Conversational Agents in Physics Learning",year:"2026 · Oral presentation",authors:["J. Koh","M. Cho","S. Keum"]},
   {type:"conference",title:"Exploring Digital Education Disparities in South Korean Schools",year:"2026 · Oral presentation",authors:["A. Cho","J. C. Lee","J. Park","M. Cho","Y. H. Cho"]},
@@ -39,7 +42,7 @@ function el(name, attrs={}) {
 }
 
 function visibleWorks() {
-  return selectedFilter === "all" ? CV_WORKS : CV_WORKS.filter(work => work.type === selectedFilter);
+  return selectedFilter === "all" ? PORTFOLIO_WORKS : PORTFOLIO_WORKS.filter(work => work.type === selectedFilter);
 }
 
 function buildGraph(works) {
@@ -104,18 +107,18 @@ function render() {
   graph=buildGraph(visibleWorks());
   edgeLayer.replaceChildren();nodeLayer.replaceChildren();directory.replaceChildren();pinned=null;
   const {nodes,edges,nodeById,worksByPerson,collaborators,works}=graph;
-  document.querySelector("#network-description").textContent=`A co-authorship graph with Minsun Cho and ${collaborators.length} collaborators across ${works.length} CV-listed outputs. Select a collaborator for shared works.`;
+  document.querySelector("#network-description").textContent=`A co-authorship graph with Minsun Cho and ${collaborators.length} collaborators across ${works.length} portfolio-listed works. Select a collaborator for shared works.`;
   for(const edge of edges){
     const a=nodeById.get(edge.a),b=nodeById.get(edge.b);
     const line=el("line",{x1:a.x,y1:a.y,x2:b.x,y2:b.y,"stroke-width":edge.ego?1+edge.count*.55:.7+edge.count*.4,class:`edge${edge.ego?" ego":""}`,"data-a":edge.a,"data-b":edge.b,"data-count":edge.count});
-    const title=el("title");title.textContent=`${edge.a} and ${edge.b}: ${edge.count} shared CV-listed ${edge.count===1?"item":"items"}`;line.append(title);edgeLayer.append(line);
+    const title=el("title");title.textContent=`${edge.a} and ${edge.b}: ${edge.count} shared portfolio-listed ${edge.count===1?"item":"items"}`;line.append(title);edgeLayer.append(line);
   }
   for(const person of nodes){
-    const radius=person.id===selfName?19:6+Math.min(7,Math.sqrt(person.count)*2);
-    const group=el("g",{class:`net-node${person.id===selfName?" is-center":""}`,tabindex:"0",role:"button","aria-label":person.id===selfName?"Minsun Cho, center of the network":`${person.id}, ${person.count} CV-listed co-authored items`,"data-id":person.id});
+    const radius=person.id===selfName?38:5+Math.min(11,Math.sqrt(person.count)*3);
+    const group=el("g",{class:`net-node${person.id===selfName?" is-center":""}`,tabindex:"0",role:"button","aria-label":person.id===selfName?"Minsun Cho, center of the network":`${person.id}, ${person.count} portfolio-listed co-authored items`,"data-id":person.id});
     const circle=el("circle",{cx:person.x,cy:person.y,r:radius,fill:person.id===selfName?"#183b63":person.count>1?"#6f96b6":"#a8bfd3"});
     const label=el("text",{x:person.x+(person.id===selfName?0:radius+4),y:person.y+(person.id===selfName?4:4),"text-anchor":person.id===selfName?"middle":"start"});label.textContent=person.id===selfName?"Minsun Cho":person.id;
-    const title=el("title");title.textContent=person.id===selfName?"Minsun Cho":`${person.id} · ${person.count} CV-listed item(s)`;
+    const title=el("title");title.textContent=person.id===selfName?"Minsun Cho":`${person.id} · ${person.count} portfolio-listed item(s)`;
     group.append(circle,label,title);
     group.addEventListener("mouseenter",()=>focusPerson(person.id,false));
     group.addEventListener("mouseleave",()=>{if(!pinned)clearFocus();});
@@ -129,7 +132,7 @@ function render() {
     const button=document.createElement("button");button.type="button";button.className="filter-button collaborator-button";button.textContent=person;
     button.addEventListener("click",()=>{pinned=person;focusPerson(person,true);document.querySelector("#detail-name").scrollIntoView({block:"nearest",behavior:"smooth"});});directory.append(button);
   });
-  detailName.textContent="Minsun Cho";detailSummary.textContent=`${collaborators.length} collaborators across ${works.length} CV-listed outputs. Select a node to see shared work.`;detailCount.textContent="";detailWorks.replaceChildren();status.textContent="";
+  detailName.textContent="Minsun Cho";detailSummary.textContent=`${collaborators.length} collaborators across ${works.length} portfolio-listed works. Select a node to see shared work.`;detailCount.textContent="";detailWorks.replaceChildren();status.textContent="";
 }
 
 function focusPerson(person,pin){
@@ -141,9 +144,9 @@ function focusPerson(person,pin){
     const active=edge.dataset.a===person||edge.dataset.b===person;
     edge.classList.toggle("is-active",active);edge.classList.toggle("is-muted",!active);
   });
-  if(person===selfName){detailName.textContent="Minsun Cho";detailSummary.textContent=`${graph.collaborators.length} collaborators across ${graph.works.length} CV-listed outputs.`;detailCount.textContent="Select a collaborator to view shared work.";detailWorks.replaceChildren();return;}
+  if(person===selfName){detailName.textContent="Minsun Cho";detailSummary.textContent=`${graph.collaborators.length} collaborators across ${graph.works.length} portfolio-listed works.`;detailCount.textContent="Select a collaborator to view shared work.";detailWorks.replaceChildren();return;}
   const shared=(graph.worksByPerson.get(person)||[]).filter(work=>work.authors.includes(selfName));
-  detailName.textContent=person;detailSummary.textContent=`Co-author listed with Minsun Cho in ${shared.length} ${shared.length===1?"CV-listed item":"CV-listed items"}.`;
+  detailName.textContent=person;detailSummary.textContent=`Co-author listed with Minsun Cho in ${shared.length} ${shared.length===1?"portfolio-listed item":"portfolio-listed items"}.`;
   detailCount.textContent=`${shared.length} shared ${shared.length===1?"item":"items"}`;
   detailWorks.replaceChildren();
   shared.forEach(work=>{const li=document.createElement("li");li.textContent=`${work.year}: ${work.title}`;detailWorks.append(li);});
@@ -153,7 +156,7 @@ function focusPerson(person,pin){
 function clearFocus(){
   nodeLayer.querySelectorAll(".net-node").forEach(node=>node.classList.remove("is-muted"));
   edgeLayer.querySelectorAll(".edge").forEach(edge=>edge.classList.remove("is-muted","is-active"));
-  detailName.textContent="Minsun Cho";detailSummary.textContent=`${graph.collaborators.length} collaborators across ${graph.works.length} CV-listed outputs. Select a node to see shared work.`;detailCount.textContent="";detailWorks.replaceChildren();status.textContent="";
+  detailName.textContent="Minsun Cho";detailSummary.textContent=`${graph.collaborators.length} collaborators across ${graph.works.length} portfolio-listed works. Select a node to see shared work.`;detailCount.textContent="";detailWorks.replaceChildren();status.textContent="";
 }
 
 document.querySelectorAll(".filter-button[data-filter]").forEach(button=>button.addEventListener("click",()=>{
