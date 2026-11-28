@@ -2,22 +2,23 @@ const PORTFOLIO_WORKS = [
   {type:"publication",title:"Development of an AI-Based Educational Service for Generating Convergence Inquiries Utilizing Big History: OASIS",year:"2024 · Journal",authors:["M. Cho","E. B. Kim","T. Kim","E. S. Kim","J. W. Song"]},
   {type:"publication",title:"An exploration of activity system contradictions following the legal status change of AI digital textbooks in elementary classrooms",year:"2026 · Journal",authors:["M. Cho","Y. Jo","S. Park","S. Choe","Y. H. Cho"]},
   {type:"publication",title:"Peer and Tutor in One: A Productive Failure-Based Architecture for Multi-role Conversational Agents in Physics Learning",year:"2026 · AIED proceedings",authors:["J. Koh","M. Cho","S. Keum"]},
-  {type:"review",title:"The influence of self-efficacy on interaction patterns and perceptions in generative AI-assisted English reading",year:"Under review · Journal of Korean Association for Educational Information and Media",authors:["M. Cho","Y. Kim","S. Ahn","S. Eun","Y. H. Cho"]},
+  {type:"review",title:"The influence of self-efficacy on interaction patterns and perceptions in generative AI-assisted English reading",year:"Under review · Journal of Korean Association for Educational Information and Media",authors:["M. Cho","Y. Kim (EFL)","S. Ahn","S. Eun","Y. H. Cho"]},
   {type:"review",title:"How AI supports students’ use of resources during conceptual change in science learning: A resources-based analysis",year:"Under review · International Journal of Science Education",authors:["J. Jeong","M. Cho","P. S. Oh"]},
-  {type:"review",title:"When agentic AI holds back: Divergent learner engagement and experiences under bounded artificial agency",year:"Under review · British Journal of Educational Technology",authors:["J. Koh","M. Cho","J. Jeong","Y. Kim","C. Kim","S. Keum"]},
-  {type:"accepted",title:"Understanding the Roles of Critical Thinking and Learner–AI Interaction in EFL Reading Comprehension",year:"2026 · ICCE · Accepted",authors:["M. Cho","Y. Kim","S. Ahn","S. Eun","Y. H. Cho"]},
-  {type:"conference",title:"AI Support for Students’ Use of Resources in Conceptual Change",year:"2026 · Oral presentation",authors:["J. Jeong","M. Cho","P. S. Oh","K. W. Seo"]},
-  {type:"conference",title:"Peer and Tutor in One: A Productive Failure-Based Architecture for Multi-role Conversational Agents in Physics Learning",year:"2026 · Oral presentation",authors:["J. Koh","M. Cho","S. Keum"]},
-  {type:"conference",title:"Exploring Digital Education Disparities in South Korean Schools",year:"2026 · Oral presentation",authors:["A. Cho","J. C. Lee","J. Park","M. Cho","Y. H. Cho"]},
-  {type:"conference",title:"Korean Teachers’ Neuromyths and Beliefs about Teaching Low-Achieving Students",year:"2026 · Oral presentation",authors:["S. Park","M. Cho","J. Park","C. Y. Yoo","Y. H. Cho"]},
-  {type:"conference",title:"Analyzing teachers’ perceptions after AI Digital Textbooks were downgraded to supplemental resources: An activity theory approach",year:"2026 · Oral presentation",authors:["M. Cho","Y. Jo","S. Park","S. Choe","Y. H. Cho"]},
-  {type:"conference",title:"Development of an AI-Based Educational Service for Generating Convergence Inquiries Utilizing Big History: OASIS",year:"2025 · Oral presentation",authors:["M. Cho","M. Jordan"]},
-  {type:"conference",title:"Visual Attention in Mathematical Problem Solving Based on Performance and Learner Characteristics: A Pilot Study",year:"2026 · Poster",authors:["G. Lee","Y. Jo","J. Kwak","M. Cho"]},
-  {type:"conference",title:"Educational Effects of a Generative AI-Based Virtual Patient Platform for Dental Clinical Interview Training: A Three-Group Randomized Comparison",year:"2026 · Poster",authors:["J. Lee","C. Lee","M. Cho","S. Y. Park","J. Ihm","H. Ko"]},
-  {type:"conference",title:"Shared ChatGPT Dialogues as Cognitive Artifacts for Enhancing Human-Human Collaboration",year:"2026 · Poster",authors:["J. C. Lee","M. Cho","J. J. Pyo","Y. Shin"]},
-  {type:"conference",title:"Development of an AI-based Collaborative Instructional Design Platform (Prototype) for Shared Mental Model Formation",year:"2025 · Poster",authors:["J. J. Pyo","Y. Shin","J. C. Lee","Y. H. Cho"]},
-  {type:"conference",title:"Exploring How Learner Variables Influence GPT Interaction Types in English Reading: Analysis based on ICAP Framework",year:"2025 · Poster",authors:["M. Cho","Y. Kim","S. Ahn","S. Eun"]},
-  {type:"conference",title:"An analysis of learners’ usage aspect of Chat GPT in English reading context",year:"2023 · Poster",authors:["Y. Kim","S. Ahn","M. Cho"]}
+  {type:"review",title:"Exploring the functions and patterns of generative AI-supported preparatory activities for collaborative problem solving",year:"Under review · Journal of Educational Technology",authors:["J. Lee","J. J. Pyo","M. Cho","Y. Shin"]},
+  {type:"review",title:"When agentic AI holds back: Divergent learner engagement and experiences under bounded artificial agency",year:"Under review · British Journal of Educational Technology",authors:["J. Koh","M. Cho","J. Jeong","Y. Kim (Agentic AI)","C. Kim","S. Keum"]},
+  {type:"accepted",format:"oral",sortDate:"2026-12",title:"Understanding the Roles of Critical Thinking and Learner-AI Interaction in EFL Reading Comprehension",year:"2026 · December · Scheduled",authors:["M. Cho","Y. Kim (EFL)","S. Ahn","S. Eun","Y. H. Cho"],citationAuthors:"Cho, M., Kim, Y., Ahn, S., Eun, S., & Cho, Y. H.",citationDate:"2026, December",event:"Paper submitted to the 34th International Conference on Computers in Education (ICCE 2026)",location:"Christchurch, New Zealand",status:"Scheduled"},
+  {type:"conference",format:"oral",sortDate:"2026-07",title:"AI Support for Students’ Use of Resources in Conceptual Change",year:"2026 · July",authors:["J. Jeong","M. Cho","P. S. Oh","K. W. Seo"],citationAuthors:"Jeong, J., Cho, M., Oh, P. S., & Seo, K. W.",citationDate:"2026, July",event:"The 90th Summer Conference of the Korean Association for Science Education",location:"Chuncheon, South Korea",award:"Best Paper Award",photos:["assets/images/2026science.png","assets/images/2026scienceaward.jpg"]},
+  {type:"conference",format:"oral",sortDate:"2026-06",title:"Peer and Tutor in One: A Productive Failure-Based Architecture for Multi-role Conversational Agents in Physics Learning",year:"2026 · June",authors:["J. Koh","M. Cho","S. Keum"],citationAuthors:"Koh, J. (presenter 1), Cho, M. (presenter 2), & Keum, S.",citationDate:"2026, June",event:"International Conference of the Artificial Intelligence in Education (AIED 2026)",location:"Seoul, South Korea",photos:["assets/images/2026aied.jpg"]},
+  {type:"conference",format:"oral",sortDate:"2026-06",title:"Exploring Digital Education Disparities in South Korean Schools",year:"2026 · June",authors:["A. Cho","J. C. Lee","J. Park","M. Cho","H. J. Park","Y. H. Cho"],citationAuthors:"Cho, A., Lee, J. C., Park, J., Cho, M., Park, H. J., & Cho, Y. H.",citationDate:"2026, June",event:"The 2nd International Conference on Learning Sciences and Educational Innovation",location:"Seoul, South Korea",photos:["assets/images/2026keris.jpg"]},
+  {type:"conference",format:"oral",sortDate:"2026-06",title:"Korean Teachers’ Neuromyths and Beliefs about Teaching Low-Achieving Students",year:"2026 · June",authors:["S. Park","M. Cho","J. Park","C. Y. Yoo","Y. H. Cho"],citationAuthors:"Park, S., Cho, M., Park, J., Yoo, C. Y., & Cho, Y. H.",citationDate:"2026, June",event:"The 2nd International Conference on Learning Sciences and Educational Innovation",location:"Seoul, South Korea"},
+  {type:"conference",format:"oral",sortDate:"2026-04",title:"Analyzing teachers’ perceptions after AI Digital Textbooks were downgraded to supplemental resources: An activity theory approach",year:"2026 · April",authors:["M. Cho","Y. Jo","S. Park","S. Choe","Y. H. Cho"],citationAuthors:"Cho, M. (presenter), Jo, Y., Park, S., Choe, S., & Cho, Y. H.",citationDate:"2026, April",event:"The 2026 Korean American Educational Researchers Association",location:"Los Angeles, USA",photos:["assets/images/2026kaera.jpg"]},
+  {type:"conference",format:"oral",sortDate:"2025",title:"Development of an AI-Based Educational Service for Generating Convergence Inquiries Utilizing Big History: OASIS",year:"2025 · January",authors:["M. Cho","M. Jordan"],citationAuthors:"Cho, M. (presenter), & Jordan, M.",citationDate:"2025",event:"The 2025 Learning Planet Festival",location:"Virtual",photos:["assets/images/oasis1.png","assets/images/oasis2.png","assets/images/oasis3.png"]},
+  {type:"conference",format:"poster",sortDate:"2026",title:"Visual Attention in Mathematical Problem Solving Based on Performance and Learner Characteristics: A Pilot Study",year:"2026 · June",authors:["G. Lee","Y. Jo","J. Kwak","M. Cho"],citationAuthors:"Lee, G., Jo, Y., Kwak, J., & Cho, M.",citationDate:"2026",event:"The 2nd International Conference on Learning Sciences and Educational Innovation",location:"Seoul, South Korea",photos:["assets/images/2026mathematics.jpg"]},
+  {type:"conference",format:"poster",sortDate:"2026",title:"Educational Effects of a Generative AI-Based Virtual Patient Platform for Dental Clinical Interview Training: A Three-Group Randomized Comparison",year:"2026 · June",authors:["J. Lee","C. Lee","M. Cho","S. Y. Park","J. Ihm","H. Ko"],citationAuthors:"Lee, J., Lee, C., Cho, M., Park, S. Y., Ihm, J., & Ko, H.",citationDate:"2026",event:"The 25th Annual Conference on the Korean Society of Dental Education",location:"Seoul, South Korea",photos:["assets/images/2026dental.jpg"]},
+  {type:"conference",format:"poster",sortDate:"2026-04",title:"Shared ChatGPT Dialogues as Cognitive Artifacts for Enhancing Human-Human Collaboration",year:"2026 · April",authors:["J. C. Lee","M. Cho","J. J. Pyo","Y. Shin"],citationAuthors:"Lee, J. C. (presenter 1), Cho, M. (presenter 2), Pyo, J. J. (presenter 3), & Shin, Y.",citationDate:"2026, April",event:"The 16th International Learning Analytics and Knowledge Conference",location:"Bergen, Norway",photos:["assets/images/2026lak.jpg"]},
+  {type:"conference",format:"poster",sortDate:"2025",title:"Development of an AI-Based Collaborative Instructional Design Platform (Prototype) for Shared Mental Model Formation",year:"2025 · November",authors:["J. J. Pyo","Y. Shin","J. C. Lee","M. Cho"],citationAuthors:"Pyo, J. J., Shin, Y., Lee, J. C., & Cho, M.",citationDate:"2025",event:"The 2025 Fall Korean Society for Educational Technology and Korean Association for Educational Information and Media Joint Conference",location:"Seoul, South Korea",photos:["assets/images/2025isd.jpg"]},
+  {type:"conference",format:"poster",sortDate:"2025",title:"Exploring How Learner Variables Influence GPT Interaction Types in English Reading: Analysis Based on ICAP Framework",year:"2025 · June",authors:["M. Cho","Y. Kim (EFL)","S. Ahn","S. Eun"],citationAuthors:"Cho, M. (presenter 1), Kim, Y. (presenter 2), Ahn, S., & Eun, S.",citationDate:"2025",event:"The 1st International Conference on Learning Sciences and Educational Innovation",location:"Seoul, South Korea",photos:["assets/images/icolsei25.png"],photoAlt:"Minsun Cho presenting the ICOLSEI 2025 poster on learner variables and GPT interaction in English reading"},
+  {type:"conference",format:"poster",sortDate:"2023",title:"An analysis of learners’ usage aspect of Chat GPT in English reading context",year:"2023 · October",authors:["Y. Kim (EFL)","S. Ahn","M. Cho"],citationAuthors:"Kim, Y., Ahn, S., & Cho, M. (presenter)",citationDate:"2023",event:"The 23rd International Conference on Education Research",location:"Seoul, South Korea",photos:["assets/images/2023poster.jpg","assets/images/2023poster2.jpg"]}
 ];
 
 const svgNS = "http://www.w3.org/2000/svg";
@@ -30,6 +31,7 @@ const detailCount = document.querySelector("#detail-count");
 const detailWorks = document.querySelector("#detail-works");
 const status = document.querySelector("#network-status");
 const directory = document.querySelector("#collaborator-directory");
+const presentationList = document.querySelector("#presentation-list");
 const selfName = "M. Cho";
 let selectedFilter = "all";
 let pinned = null;
@@ -43,6 +45,46 @@ function el(name, attrs={}) {
 
 function visibleWorks() {
   return selectedFilter === "all" ? PORTFOLIO_WORKS : PORTFOLIO_WORKS.filter(work => work.type === selectedFilter);
+}
+
+
+function renderPresentationList() {
+  presentationList.replaceChildren();
+  for (const [format,label] of [["oral","Oral Presentations"],["poster","Poster Presentations"]]) {
+    const works=PORTFOLIO_WORKS.filter(work=>work.format===format)
+      .map((work,index)=>({work,index}))
+      .sort((a,b)=>b.work.sortDate.localeCompare(a.work.sortDate)||a.index-b.index)
+      .map(entry=>entry.work);
+    const group=document.createElement("section");group.className="presentation-group";
+    const heading=document.createElement("h3");heading.className="presentation-group-title";heading.textContent=label;group.append(heading);
+    for (const work of works) {
+      const item=document.createElement("details");item.className="presentation-entry";
+      const summary=document.createElement("summary");
+      const year=document.createElement("span");year.className="presentation-date";year.textContent=work.year;
+      const title=document.createElement("span");title.className="presentation-title";title.textContent=work.title;
+      summary.append(year,title);
+      const body=document.createElement("div");body.className="presentation-body";
+      const citation=document.createElement("p");citation.className="presentation-citation";
+      citation.textContent=`${work.citationAuthors} (${work.citationDate}). ${work.title}. ${work.event}, ${work.location}.`;
+      body.append(citation);
+      if(work.status||work.award){
+        const note=document.createElement("p");note.className="presentation-note";
+        note.textContent=[work.status,work.award].filter(Boolean).join(" · ");body.append(note);
+      }
+      const photos=work.photos||(work.photo?[work.photo]:[]);
+      if(photos.length){
+        const gallery=document.createElement("div");gallery.className="presentation-photos";
+        photos.forEach((src,index)=>{
+          const frame=document.createElement("figure");frame.className="presentation-photo-frame";
+          const img=document.createElement("img");img.className="presentation-photo";img.loading="lazy";img.src=src;img.alt=work.photoAlt||`Photo ${index+1} from ${work.title}`;
+          frame.append(img);gallery.append(frame);
+        });
+        body.append(gallery);
+      }
+      item.append(summary,body);group.append(item);
+    }
+    presentationList.append(group);
+  }
 }
 
 function buildGraph(works) {
@@ -164,4 +206,5 @@ document.querySelectorAll(".filter-button[data-filter]").forEach(button=>button.
   document.querySelectorAll(".filter-button[data-filter]").forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
   render();
 }));
+renderPresentationList();
 render();
