@@ -27,11 +27,3 @@ The page structure draws on the two reference portfolios: a concise research goa
 ### Optional personal-site URL
 
 If you want the shorter address `https://YOUR-GITHUB-USERNAME.github.io/`, create the repository with the exact name `YOUR-GITHUB-USERNAME.github.io` instead of `phd-portfolio`; replace the placeholder with your actual GitHub username. Then follow the same upload and Pages steps.
-
-## Before making the repository public
-
-The CV PDF is included as requested and will be publicly viewable and downloadable. Review the PDF first: it contains the contact details in the original file, including a phone number. If you do not want those details public, make a redacted public CV PDF and replace `assets/Minsun_Cho_CV.pdf` before uploading.
-
-The uploaded CV had no embedded photos, so the site uses original abstract SVG illustrations in the requested blue-white futuristic style rather than invented portraits or project screenshots. The “Me Time” page uses extracurricular interests named in the CV; replace its content if you want to share personal hobbies instead.
-
-The collaboration graph is based on co-author lists in the CV's published papers, manuscript under review, and conference presentations. It shows names with the initials used in the CV; it does not infer affiliations or personal relationships. Publications and conference versions are counted as separate CV-listed outputs.
